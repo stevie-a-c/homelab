@@ -9,11 +9,18 @@ Check the starting state. id testuser returned "no such user," so the account di
 
 Create the user. sudo adduser testuser, set a password, and skipped the optional contact fields.
 
+<img width="1920" height="923" alt="VirtualBox_Ubuntu-lab-01_16_12_2026_17_13_03" src="https://github.com/user-attachments/assets/86c02df9-de07-4c5d-8b6c-8e41557f2fd0" />
+
+
+
 Verify it. id testuser now showed the user.
 
 Baseline login. su testuser with the password worked, and exit returned me to my account.
 
 Lock it. My first try used --lock-style wording without the right dashes and printed the usage list. The working command was sudo passwd -l testuser.
+<img width="1920" height="923" alt="VirtualBox_Ubuntu-lab-01_16_12_2026_17_13_46" src="https://github.com/user-attachments/assets/39a59723-8d33-4ee1-a7e9-0d5c9e082a1b" />
+<img width="1920" height="923" alt="VirtualBox_Ubuntu-lab-01_16_12_2026_17_14_03" src="https://github.com/user-attachments/assets/c7436bbf-a9c9-4a90-b474-18277132ec57" />
+
 
 Check the status. sudo passwd -S testuser showed L (locked). My first attempt had a typo, so it errored until I fixed it.
 
@@ -31,6 +38,7 @@ Fix. which nologin printed the real path, and sudo usermod -s $(which nologin) t
 Prove it. su testuser accepted the password, then said "This account is currently not available."
 
 Restore. sudo usermod -s /bin/bash testuser, then su testuser worked again.
+<img width="1920" height="923" alt="VirtualBox_Ubuntu-lab-01_16_12_2026_17_14_13" src="https://github.com/user-attachments/assets/2e76b7a2-2ee2-42bd-9101-d7780e5d767a" />
 
 Key takeaways
 passwd -l only blocks password logins. Other methods, like SSH keys, can still work.
